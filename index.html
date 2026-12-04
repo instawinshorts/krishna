@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krishna Prajapati — Office Executive &amp; Accounting Professional</title>
+
+  <!-- Google Fonts: Outfit (Headings) & Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- html2pdf.js CDN for direct PDF resume generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#0B132B',
+              900: '#1C2541',
+              800: '#273459',
+            },
+            gold: {
+              400: '#F59E0B',
+              500: '#D4AF37',
+            },
+            tealaccent: '#14B8A6',
+          },
+          fontFamily: {
+            heading: ['Outfit', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base Typography & Theme Variables */
+    :root {
+      --navy-dark: #0B132B;
+      --navy-mid: #1C2541;
+      --gold: #D4AF37;
+      --amber: #F59E0B;
+      --teal: #14B8A6;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F8FAFC;
+      color: #0B132B;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Animated Hero Gradient Mesh */
+    .hero-mesh {
+      background-color: #0B132B;
+      background-image:
+        radial-gradient(at 15% 20%, rgba(20, 184, 166, 0.16) 0px, transparent 50%),
+        radial-gradient(at 85% 15%, rgba(212, 175, 55, 0.14) 0px, transparent 48%),
+        radial-gradient(at 60% 85%, rgba(28, 37, 65, 0.9) 0px, transparent 60%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle Floating Geometric Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(3deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(10px) rotate(-3deg); }
+    }
+    @keyframes pulseBar {
+      0%, 100% { transform: scaleY(1); opacity: 0.9; }
+      50% { transform: scaleY(0.82); opacity: 1; }
+    }
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes logoGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.35); }
+      50% { box-shadow: 0 0 18px 2px rgba(20, 184, 166, 0.35); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+    .animate-float-reverse {
+      animation: floatReverse 7s ease-in-out infinite;
+    }
+    .animate-logo-glow {
+      animation: logoGlow 4s ease-in-out infinite;
+    }
+    .typing-cursor {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.1em;
+      background-color: #14B8A6;
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blinkCursor 0.9s infinite;
+    }
+
+    /* Animated SVG Chart Bars */
+    .svg-bar {
+      transform-origin: bottom;
+      animation: pulseBar 3.2s ease-in-out infinite;
+    }
+    .svg-bar-2 { animation-delay: 0.4s; }
+    .svg-bar-3 { animation-delay: 0.8s; }
+    .svg-bar-4 { animation-delay: 1.2s; }
+    .svg-bar-5 { animation-delay: 1.6s; }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger delays */
+    .delay-100 { transition-delay: 100ms; }
+    .delay-200 { transition-delay: 200ms; }
+    .delay-300 { transition-delay: 300ms; }
+
+    /* Skill Progress Bar Fill */
+    .skill-bar-fill {
+      width: 0%;
+      transition: width 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Active Navigation Link */
+    .nav-link.active {
+      color: #D4AF37;
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Glowing Timeline Line */
+    .timeline-line {
+      background: linear-gradient(180deg, #14B8A6 0%, #D4AF37 55%, rgba(28, 37, 65, 0.2) 100%);
+      box-shadow: 0 0 12px rgba(20, 184, 166, 0.35);
+    }
+
+    /* Card Hover Glow */
+    .card-hover {
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px -10px rgba(11, 19, 43, 0.12);
+      border-color: rgba(20, 184, 166, 0.45);
+    }
+
+    /* Toast Notification */
+    #toast {
+      transform: translateY(100px);
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Back to Top Button */
+    #back-to-top {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px);
+      transition: all 0.3s ease;
+    }
+    #back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* Subtle Highlight Pulse on Contact Section Arrival */
+    @keyframes contactPulse {
+      0% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.45); }
+      50% { box-shadow: 0 0 0 14px rgba(20, 184, 166, 0.12); }
+      100% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0); }
+    }
+    .contact-highlight {
+      animation: contactPulse 1.4s ease-out 1;
+      border-radius: 1.5rem;
+    }
+
+    /* Modal Transition */
+    #download-modal {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    #download-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #download-modal .modal-panel {
+      transform: scale(0.95) translateY(10px);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #download-modal.open .modal-panel {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Print Stylesheet for Clean PDF Export */
+    @media print {
+      @page {
+        margin: 12mm;
+        size: A4;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0B132B !important;
+        font-size: 10pt;
+      }
+      .no-print,
+      #scroll-progress,
+      header,
+      #back-to-top,
+      #toast,
+      #download-modal,
+      .svg-divider,
+      .hero-graphic-col {
+        display: none !important;
+      }
+      .hero-mesh {
+        background: #ffffff !important;
+        color: #0B132B !important;
+        padding: 1rem 0 !important;
+        border-bottom: 2px solid #0B132B;
+      }
+      .hero-mesh * {
+        color: #0B132B !important;
+        text-shadow: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .skill-bar-fill {
+        width: var(--target-width) !important;
+        transition: none !important;
+      }
+      section {
+        padding-top: 1.25rem !important;
+        padding-bottom: 1.25rem !important;
+      }
+      .print-avoid-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl {
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body id="top" class="min-h-screen flex flex-col selection:bg-teal-100 selection:text-navy-950">
+
+  <!-- Fixed Top Scroll Progress Indicator -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] z-[60] bg-gradient-to-r from-[#D4AF37] via-[#F59E0B] to-[#14B8A6] transition-all duration-75" style="width: 0%;"></div>
+
+  <!-- Sticky Glassmorphism Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-[#0B132B]/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Animated KP Monogram Logo -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1C2541] to-[#0B132B] border border-[#D4AF37]/60 text-[#D4AF37] font-heading font-extrabold text-sm tracking-wider flex items-center justify-center animate-logo-glow group-hover:scale-105 transition-transform">
+            KP
+          </div>
+          <div class="leading-tight">
+            <span class="block font-heading font-bold text-white text-sm sm:text-base tracking-tight">Krishna Prajapati</span>
+            <span class="block text-[11px] text-teal-400 font-medium tracking-wide uppercase">Office Executive</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1" aria-label="Primary Navigation">
+          <a href="#about" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">About</a>
+          <a href="#experience" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Experience</a>
+          <a href="#skills" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Skills</a>
+          <a href="#education" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Education</a>
+          <a href="#contact" class="nav-link contact-trigger px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Contact</a>
+          <button
+            type="button"
+            onclick="openDownloadModal()"
+            class="no-print ml-3 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F59E0B] text-[#0B132B] font-heading font-bold text-sm hover:brightness-110 transition-all shadow-md cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            Download / Print Resume
+          </button>
+        </nav>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden p-2.5 rounded-xl text-slate-200 hover:bg-white/10 focus:outline-none"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden md:hidden bg-[#0B132B] border-t border-white/10 px-4 pt-3 pb-5 space-y-1.5 shadow-xl">
+      <a href="#about" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-[#D4AF37]">About</a>
+      <a href="#experience" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-[#D4AF37]">Experience</a>
+      <a href="#skills" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-[#D4AF37]">Skills</a>
+      <a href="#education" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-[#D4AF37]">Education</a>
+      <a href="#contact" class="mobile-nav-link contact-trigger block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-[#D4AF37]">Contact</a>
+      <div class="pt-2">
+        <button
+          type="button"
+          onclick="openDownloadModal()"
+          class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F59E0B] text-[#0B132B] font-heading font-bold text-sm cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          Download / Print Resume
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- 1. HERO SECTION -->
+    <section class="hero-mesh text-white pt-12 pb-20 sm:pt-16 sm:pb-24">
+      <!-- Subtle Decorative Floating Geometric Shapes -->
+      <div class="no-print pointer-events-none absolute top-14 left-8 w-20 h-20 rounded-2xl border border-teal-400/15 rotate-12 animate-float-slow"></div>
+      <div class="no-print pointer-events-none absolute bottom-24 right-12 w-28 h-28 rounded-full border border-[#D4AF37]/15 animate-float-reverse"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+          <!-- Left Column: Intro & CTAs -->
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 text-xs sm:text-sm font-medium text-teal-300 mb-6">
+              <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+              Lucknow, Uttar Pradesh, India
+            </div>
+
+            <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
+              Krishna <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#F59E0B] to-teal-300">Prajapati</span>
+            </h1>
+
+            <!-- Typing / Rotating Subtitle -->
+            <div class="mt-4 h-9 flex items-center text-lg sm:text-2xl font-heading font-semibold text-slate-200">
+              <span id="typed-role" class="text-teal-300">Office Executive</span>
+              <span class="typing-cursor no-print" aria-hidden="true"></span>
+            </div>
+
+            <p class="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
+              Detail-oriented and dependable Office Executive &amp; Accounting Professional with hands-on experience in financial records, RDSS project operations, office administration, and educational content editing.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="no-print mt-8 flex flex-wrap items-center gap-4">
+              <a href="#contact" class="contact-trigger inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F59E0B] text-[#0B132B] font-heading font-bold text-sm sm:text-base hover:brightness-110 hover:-translate-y-0.5 transition-all shadow-lg shadow-amber-500/20">
+                Contact Me
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+              </a>
+              <button
+                type="button"
+                onclick="openDownloadModal()"
+                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 text-white border border-white/20 font-heading font-semibold text-sm sm:text-base hover:bg-white/15 hover:-translate-y-0.5 transition-all cursor-pointer"
+              >
+                <svg class="w-4 h-4 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                Download / Print Resume
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Custom Executive Financial & Analytics Inline SVG Graphic -->
+          <div class="lg:col-span-5 hero-graphic-col relative">
+            <div class="relative mx-auto max-w-md">
+              <!-- Floating Badge 1 -->
+              <div class="animate-float-slow absolute -top-4 -left-2 sm:-left-6 z-20 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#1C2541]/95 border border-[#D4AF37]/40 shadow-xl backdrop-blur-md">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#D4AF37]"></span>
+                <span class="text-xs font-heading font-semibold text-white">Tally Prime + GST</span>
+              </div>
+
+              <!-- Floating Badge 2 -->
+              <div class="animate-float-reverse absolute -bottom-4 -right-2 sm:-right-4 z-20 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#1C2541]/95 border border-teal-400/40 shadow-xl backdrop-blur-md">
+                <span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span>
+                <span class="text-xs font-heading font-semibold text-white">RDSS Project</span>
+              </div>
+
+              <!-- Floating Badge 3 -->
+              <div class="animate-float-slow absolute top-1/2 -right-3 sm:-right-6 z-20 hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0B132B]/95 border border-white/20 shadow-lg backdrop-blur-md" style="animation-delay: 1.5s;">
+                <svg class="w-3.5 h-3.5 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                <span class="text-[11px] font-heading font-semibold text-slate-200">MS Excel &amp; Reporting</span>
+              </div>
+
+              <!-- Main Custom Inline SVG Illustration -->
+              <svg viewBox="0 0 460 360" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-2xl" role="img" aria-label="Executive Accounting and Operations Dashboard Illustration">
+                <defs>
+                  <linearGradient id="cardGrad" x1="0" y1="0" x2="460" y2="360" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#1C2541"/>
+                    <stop offset="1" stop-color="#0F172A"/>
+                  </linearGradient>
+                  <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop stop-color="#F59E0B"/>
+                    <stop offset="1" stop-color="#D4AF37"/>
+                  </linearGradient>
+                  <linearGradient id="tealGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop stop-color="#2DD4BF"/>
+                    <stop offset="1" stop-color="#0F766E"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Main Dashboard Frame -->
+                <rect x="20" y="20" width="420" height="310" rx="22" fill="url(#cardGrad)" stroke="#334155" stroke-width="1.5"/>
+
+                <!-- Window Top Bar -->
+                <rect x="20" y="20" width="420" height="42" rx="22" fill="#1E293B" fill-opacity="0.7"/>
+                <circle cx="46" cy="41" r="5" fill="#F59E0B" fill-opacity="0.8"/>
+                <circle cx="64" cy="41" r="5" fill="#14B8A6" fill-opacity="0.8"/>
+                <circle cx="82" cy="41" r="5" fill="#64748B" fill-opacity="0.8"/>
+                <rect x="145" y="35" width="170" height="12" rx="6" fill="#334155"/>
+
+                <!-- Left Panel: Financial Ledger Summary -->
+                <rect x="42" y="80" width="175" height="115" rx="14" fill="#0B132B" stroke="#1E293B" stroke-width="1.2"/>
+                <text x="58" y="103" fill="#94A3B8" font-family="Outfit, sans-serif" font-size="11" font-weight="600">FINANCIAL LEDGER</text>
+                <rect x="58" y="116" width="110" height="8" rx="4" fill="#14B8A6" fill-opacity="0.85"/>
+                <rect x="58" y="134" width="140" height="6" rx="3" fill="#334155"/>
+                <rect x="58" y="148" width="95" height="6" rx="3" fill="#334155"/>
+                <rect x="58" y="166" width="62" height="16" rx="8" fill="#D4AF37" fill-opacity="0.2"/>
+                <text x="70" y="177" fill="#F59E0B" font-family="Outfit, sans-serif" font-size="9" font-weight="700">VERIFIED</text>
+
+                <!-- Right Panel: Animated Analytics Bar Chart -->
+                <rect x="233" y="80" width="185" height="115" rx="14" fill="#0B132B" stroke="#1E293B" stroke-width="1.2"/>
+                <text x="249" y="103" fill="#94A3B8" font-family="Outfit, sans-serif" font-size="11" font-weight="600">PROJECT REPORTS</text>
+                <!-- Grid lines -->
+                <line x1="249" y1="178" x2="402" y2="178" stroke="#1E293B" stroke-width="1.5"/>
+                <!-- Pulsing SVG Bars -->
+                <rect class="svg-bar" x="258" y="138" width="18" height="40" rx="4" fill="url(#tealGrad)"/>
+                <rect class="svg-bar svg-bar-2" x="286" y="122" width="18" height="56" rx="4" fill="url(#goldGrad)"/>
+                <rect class="svg-bar svg-bar-3" x="314" y="130" width="18" height="48" rx="4" fill="url(#tealGrad)"/>
+                <rect class="svg-bar svg-bar-4" x="342" y="114" width="18" height="64" rx="4" fill="url(#goldGrad)"/>
+                <rect class="svg-bar svg-bar-5" x="370" y="126" width="18" height="52" rx="4" fill="url(#tealGrad)"/>
+
+                <!-- Bottom Panel: Structured Data & Documentation Rows -->
+                <rect x="42" y="210" width="376" height="98" rx="14" fill="#0B132B" stroke="#1E293B" stroke-width="1.2"/>
+                <text x="58" y="233" fill="#94A3B8" font-family="Outfit, sans-serif" font-size="11" font-weight="600">OPERATIONS &amp; GST DOCUMENTATION</text>
+
+                <!-- Row 1 -->
+                <circle cx="65" cy="254" r="4" fill="#14B8A6"/>
+                <rect x="78" y="250" width="120" height="8" rx="4" fill="#334155"/>
+                <rect x="330" y="248" width="70" height="12" rx="6" fill="#14B8A6" fill-opacity="0.2"/>
+                <text x="344" y="257" fill="#2DD4BF" font-family="Outfit, sans-serif" font-size="8.5" font-weight="600">ACTIVE</text>
+
+                <!-- Row 2 -->
+                <circle cx="65" cy="278" r="4" fill="#D4AF37"/>
+                <rect x="78" y="274" width="155" height="8" rx="4" fill="#334155"/>
+                <rect x="330" y="272" width="70" height="12" rx="6" fill="#D4AF37" fill-opacity="0.2"/>
+                <text x="342" y="281" fill="#F59E0B" font-family="Outfit, sans-serif" font-size="8.5" font-weight="600">SYNCED</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated KPI / Highlight Counters Bar -->
+        <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4 sm:p-5 backdrop-blur-sm">
+            <div class="font-heading text-2xl sm:text-3xl font-extrabold text-[#D4AF37]">
+              <span class="counter" data-target="3">0</span>+
+            </div>
+            <div class="text-xs sm:text-sm text-slate-300 font-medium mt-1">Years Experience</div>
+          </div>
+
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4 sm:p-5 backdrop-blur-sm">
+            <div class="font-heading text-2xl sm:text-3xl font-extrabold text-teal-400">
+              <span class="counter" data-target="3">0</span>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-300 font-medium mt-1">Core Domains</div>
+          </div>
+
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4 sm:p-5 backdrop-blur-sm">
+            <div class="font-heading text-2xl sm:text-3xl font-extrabold text-white">
+              <span class="counter" data-target="100">0</span>%
+            </div>
+            <div class="text-xs sm:text-sm text-slate-300 font-medium mt-1">Accuracy Focus</div>
+          </div>
+
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4 sm:p-5 backdrop-blur-sm">
+            <div class="font-heading text-xl sm:text-2xl font-extrabold text-white">Tally Prime</div>
+            <div class="text-xs sm:text-sm text-slate-300 font-medium mt-1">&amp; GST Accounting</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Smooth SVG Wave Divider -->
+      <div class="svg-divider absolute bottom-0 left-0 right-0 leading-none overflow-hidden">
+        <svg viewBox="0 0 1440 70" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-10 sm:h-14" preserveAspectRatio="none">
+          <path d="M0 30L60 36C120 42 240 54 360 52C480 50 600 34 720 26C840 18 960 18 1080 26C1200 34 1320 50 1380 58L1440 66V70H0V30Z" fill="#F8FAFC"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT / PROFESSIONAL SUMMARY SECTION -->
+    <section id="about" class="py-16 sm:py-20 scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal bg-white rounded-3xl border border-slate-200/90 shadow-sm p-7 sm:p-10 print-avoid-break card-hover">
+          <div class="flex items-center gap-3.5 mb-5">
+            <div class="w-12 h-12 rounded-2xl bg-[#0B132B] text-[#D4AF37] flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+              </svg>
+            </div>
+            <div>
+              <span class="text-xs font-heading font-bold uppercase tracking-widest text-teal-600">Executive Profile</span>
+              <h2 class="font-heading text-2xl sm:text-3xl font-bold text-[#0B132B]">Professional Summary</h2>
+            </div>
+          </div>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+            Detail-oriented and dependable Office Executive with hands-on experience in accounting operations, office administration, project documentation, and educational content editing. Proven ability to manage financial records, prepare operational reports, maintain structured databases, and support day-to-day administrative workflows with high accuracy and efficiency. Proficient in Tally Prime with GST and Microsoft Office Suite.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WORK EXPERIENCE SECTION (INTERACTIVE ANIMATED TIMELINE) -->
+    <section id="experience" class="py-16 sm:py-20 bg-white border-y border-slate-200/80 scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex items-center gap-3.5 mb-12">
+          <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 border border-teal-100 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="text-xs font-heading font-bold uppercase tracking-widest text-teal-600">Career Journey</span>
+            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-[#0B132B]">Work Experience</h2>
+          </div>
+        </div>
+
+        <!-- Timeline Wrapper -->
+        <div class="relative pl-7 sm:pl-10 space-y-8">
+          <!-- Glowing Vertical Progress Line -->
+          <div class="timeline-line absolute left-2 sm:left-3 top-2 bottom-2 w-1 rounded-full"></div>
+
+          <!-- Role 1 -->
+          <article class="reveal relative bg-[#F8FAFC] rounded-2xl border border-slate-200 p-6 sm:p-7 card-hover print-avoid-break">
+            <span class="absolute -left-[29px] sm:-left-[37px] top-7 w-5 h-5 rounded-full bg-[#14B8A6] ring-4 ring-white shadow-md"></span>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-heading text-xl font-bold text-[#0B132B]">Office Executive</h3>
+                <p class="text-sm sm:text-base font-semibold text-teal-700">Comopower Engineers Pvt. Ltd.</p>
+              </div>
+              <span class="inline-flex items-center self-start sm:self-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-heading font-bold bg-[#0B132B] text-[#D4AF37]">
+                Apr 2024 – Present
+              </span>
+            </div>
+            <ul class="mt-4 space-y-2.5 text-slate-600 text-sm sm:text-base leading-relaxed list-disc pl-5 marker:text-teal-500">
+              <li>Support administrative and operational coordination for the RDSS (Revamped Distribution Sector Scheme) project, ensuring timely execution of daily office workflows.</li>
+              <li>Prepare, compile, and maintain structured project reports and operational records for management review.</li>
+              <li>Manage data entry, document organization, and digital filing systems to ensure accurate and accessible project documentation.</li>
+            </ul>
+          </article>
+
+          <!-- Role 2 -->
+          <article class="reveal delay-100 relative bg-[#F8FAFC] rounded-2xl border border-slate-200 p-6 sm:p-7 card-hover print-avoid-break">
+            <span class="absolute -left-[29px] sm:-left-[37px] top-7 w-5 h-5 rounded-full bg-[#D4AF37] ring-4 ring-white shadow-md"></span>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-heading text-xl font-bold text-[#0B132B]">Content Editor</h3>
+                <p class="text-sm sm:text-base font-semibold text-teal-700">JVS Infoedge</p>
+              </div>
+              <span class="inline-flex items-center self-start sm:self-center px-3.5 py-1 rounded-full text-xs font-heading font-bold bg-slate-200/80 text-slate-800">
+                Oct 2022 – Feb 2024
+              </span>
+            </div>
+            <ul class="mt-4 space-y-2.5 text-slate-600 text-sm sm:text-base leading-relaxed list-disc pl-5 marker:text-[#D4AF37]">
+              <li>Created, formatted, and reviewed mock test question papers developed for Unacademy, adhering strictly to quality and subject standards.</li>
+              <li>Proofread and verified test content for factual accuracy, clarity, and consistency prior to publication.</li>
+              <li>Collaborated with the content workflow to meet tight publishing deadlines while maintaining high editorial precision.</li>
+            </ul>
+          </article>
+
+          <!-- Role 3 -->
+          <article class="reveal delay-200 relative bg-[#F8FAFC] rounded-2xl border border-slate-200 p-6 sm:p-7 card-hover print-avoid-break">
+            <span class="absolute -left-[29px] sm:-left-[37px] top-7 w-5 h-5 rounded-full bg-[#1C2541] ring-4 ring-white shadow-md"></span>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-heading text-xl font-bold text-[#0B132B]">Accounting Executive</h3>
+                <p class="text-sm sm:text-base font-semibold text-teal-700">Ravi Plywoods</p>
+              </div>
+              <span class="inline-flex items-center self-start sm:self-center px-3.5 py-1 rounded-full text-xs font-heading font-bold bg-slate-200/80 text-slate-800">
+                Mar 2022 – Sept 2022
+              </span>
+            </div>
+            <ul class="mt-4 space-y-2.5 text-slate-600 text-sm sm:text-base leading-relaxed list-disc pl-5 marker:text-[#1C2541]">
+              <li>Managed daily accounting operations, including recording of sale and purchase vouchers, banking entries, and routine financial transactions.</li>
+              <li>Maintained accurate financial ledgers, inventory records, and supporting documentation in compliance with business accounting practices.</li>
+              <li>Ensured data integrity across financial records and assisted in organizing routine accounting data for review.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CORE SKILLS & COMPETENCIES SECTION (FILTERABLE + ANIMATED BARS) -->
+    <section id="skills" class="py-16 sm:py-20 scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-[#0B132B] text-teal-400 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+              </svg>
+            </div>
+            <div>
+              <span class="text-xs font-heading font-bold uppercase tracking-widest text-teal-600">Expertise</span>
+              <h2 class="font-heading text-2xl sm:text-3xl font-bold text-[#0B132B]">Core Skills &amp; Competencies</h2>
+            </div>
+          </div>
+
+          <!-- Interactive Filter Tabs -->
+          <div class="no-print flex flex-wrap gap-2" role="tablist" aria-label="Filter Skills">
+            <button type="button" data-filter="all" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-heading font-semibold bg-[#0B132B] text-white shadow-sm transition-all cursor-pointer">All</button>
+            <button type="button" data-filter="accounting" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-heading font-semibold bg-white text-slate-600 border border-slate-200 hover:border-teal-400 transition-all cursor-pointer">Accounting &amp; Finance</button>
+            <button type="button" data-filter="technical" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-heading font-semibold bg-white text-slate-600 border border-slate-200 hover:border-teal-400 transition-all cursor-pointer">Office &amp; Technical</button>
+            <button type="button" data-filter="strengths" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-heading font-semibold bg-white text-slate-600 border border-slate-200 hover:border-teal-400 transition-all cursor-pointer">Professional Strengths</button>
+          </div>
+        </div>
+
+        <!-- Skills Grid -->
+        <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card 1: Accounting & Finance -->
+          <div data-category="accounting" class="skill-card reveal bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 card-hover print-avoid-break flex flex-col">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-11 h-11 rounded-xl bg-amber-50 text-[#D4AF37] border border-amber-100 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <h3 class="font-heading text-lg font-bold text-[#0B132B]">Accounting &amp; Finance</h3>
+            </div>
+
+            <!-- Animated Proficiency Bars -->
+            <div class="space-y-3.5 mb-6">
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                  <span>Tally Prime with GST</span>
+                  <span class="text-[#D4AF37]">95%</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-100 overflow-hidden">
+                  <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-[#D4AF37] to-[#F59E0B]" style="--target-width: 95%;" data-width="95%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                  <span>Sale, Purchase &amp; Banking Entries</span>
+                  <span class="text-[#D4AF37]">92%</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-100 overflow-hidden">
+                  <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-[#D4AF37] to-[#F59E0B]" style="--target-width: 92%;" data-width="92%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Skill Pills -->
+            <div class="flex flex-wrap gap-2 mt-auto">
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:border-[#D4AF37] hover:bg-amber-50/50 transition-colors">Tally Prime with GST</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:border-[#D4AF37] hover:bg-amber-50/50 transition-colors">Recording of Sale &amp; Purchase</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:border-[#D4AF37] hover:bg-amber-50/50 transition-colors">Banking Entries</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:border-[#D4AF37] hover:bg-amber-50/50 transition-colors">Inventory Management</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:border-[#D4AF37] hover:bg-amber-50/50 transition-colors">Daily Transactions</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Office & Technical -->
+          <div data-category="technical" class="skill-card reveal delay-100 bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 card-hover print-avoid-break flex flex-col">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-600 border border-teal-100 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <h3 class="font-heading text-lg font-bold text-[#0B132B]">Office &amp; Technical</h3>
+            </div>
+
+            <!-- Animated Proficiency Bars -->
+            <div class="space-y-3.5 mb-6">
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                  <span>Microsoft Office Suite</span>
+                  <span class="text-teal-600">94%</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-100 overflow-hidden">
+                  <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-teal-500 to-emerald-400" style="--target-width: 94%;" data-width="94%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                  <span>Data Management &amp; Reporting</span>
+                  <span class="text-teal-600">90%</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-100 overflow-hidden">
+                  <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-teal-500 to-emerald-400" style="--target-width: 90%;" data-width="90%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Skill Pills -->
+            <div class="flex flex-wrap gap-2 mt-auto">
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:border-teal-400 hover:bg-teal-50/50 transition-colors">Microsoft Office Suite (Word, Excel, PowerPoint)</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:border-teal-400 hover:bg-teal-50/50 transition-colors">Hindi &amp; English Typing</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:border-teal-400 hover:bg-teal-50/50 transition-colors">Data Management &amp; Reporting</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Professional Strengths -->
+          <div data-category="strengths" class="skill-card reveal delay-200 bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 card-hover print-avoid-break flex flex-col">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-11 h-11 rounded-xl bg-slate-100 text-[#0B132B] border border-slate-200 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+              </div>
+              <h3 class="font-heading text-lg font-bold text-[#0B132B]">Professional Strengths</h3>
+            </div>
+
+            <!-- Animated Proficiency Bars -->
+            <div class="space-y-3.5 mb-6">
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                  <span>Documentation &amp; Office Admin</span>
+                  <span class="text-[#0B132B]">95%</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-100 overflow-hidden">
+                  <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-[#0B132B] to-[#1C2541]" style="--target-width: 95%;" data-width="95%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                  <span>Accuracy &amp; Time Management</span>
+                  <span class="text-[#0B132B]">93%</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-100 overflow-hidden">
+                  <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-[#0B132B] to-[#1C2541]" style="--target-width: 93%;" data-width="93%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Skill Pills -->
+            <div class="flex flex-wrap gap-2 mt-auto">
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:border-[#0B132B] hover:bg-slate-100 transition-colors">Problem-Solving</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:border-[#0B132B] hover:bg-slate-100 transition-colors">Time Management</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:border-[#0B132B] hover:bg-slate-100 transition-colors">Attention to Detail</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200 hover:border-[#0B132B] hover:bg-slate-100 transition-colors">Documentation &amp; Office Administration</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EDUCATION SECTION -->
+    <section id="education" class="py-16 sm:py-20 bg-white border-y border-slate-200/80 scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex items-center gap-3.5 mb-10">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-[#D4AF37] border border-amber-100 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 21a12.083 12.083 0 01-6.16-10.422L12 14z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="text-xs font-heading font-bold uppercase tracking-widest text-teal-600">Academic Milestones</span>
+            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-[#0B132B]">Education</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Milestone 1 -->
+          <div class="reveal bg-[#F8FAFC] rounded-3xl border border-slate-200 p-6 sm:p-7 card-hover print-avoid-break">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-heading font-bold bg-[#0B132B] text-[#D4AF37]">2018 – 2021</span>
+              <svg class="w-6 h-6 text-teal-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+              </svg>
+            </div>
+            <h3 class="font-heading text-lg font-bold text-[#0B132B]">Bachelor of Commerce (B.Com)</h3>
+            <p class="mt-2 text-sm text-slate-600 font-medium">Lucknow Christian Degree College</p>
+          </div>
+
+          <!-- Milestone 2 -->
+          <div class="reveal delay-100 bg-[#F8FAFC] rounded-3xl border border-slate-200 p-6 sm:p-7 card-hover print-avoid-break">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-heading font-bold bg-teal-50 text-teal-700 border border-teal-200">2017 – 2018</span>
+              <svg class="w-6 h-6 text-[#D4AF37]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+              </svg>
+            </div>
+            <h3 class="font-heading text-lg font-bold text-[#0B132B]">Intermediate (12th)</h3>
+            <p class="mt-2 text-sm text-slate-600 font-medium">SDA School, Lucknow</p>
+          </div>
+
+          <!-- Milestone 3 -->
+          <div class="reveal delay-200 bg-[#F8FAFC] rounded-3xl border border-slate-200 p-6 sm:p-7 card-hover print-avoid-break">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-heading font-bold bg-slate-200/80 text-slate-700">2016 – 2017</span>
+              <svg class="w-6 h-6 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+              </svg>
+            </div>
+            <h3 class="font-heading text-lg font-bold text-[#0B132B]">High School (10th)</h3>
+            <p class="mt-2 text-sm text-slate-600 font-medium">SDA School, Lucknow</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT SECTION -->
+    <section id="contact" class="py-16 sm:py-20 scroll-mt-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="contact-container" class="transition-all duration-500">
+          <div class="reveal flex items-center gap-3.5 mb-10">
+            <div class="w-12 h-12 rounded-2xl bg-[#0B132B] text-[#D4AF37] flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div>
+              <span class="text-xs font-heading font-bold uppercase tracking-widest text-teal-600">Get in Touch</span>
+              <h2 class="font-heading text-2xl sm:text-3xl font-bold text-[#0B132B]">Contact Information</h2>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Phone Card -->
+            <div class="reveal bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 card-hover print-avoid-break flex flex-col justify-between">
+              <div>
+                <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center mb-4">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                  </svg>
+                </div>
+                <h3 class="font-heading text-base font-bold text-[#0B132B] mb-2">Phone</h3>
+                <div class="space-y-2 text-sm sm:text-base">
+                  <div class="flex items-center justify-between gap-2">
+                    <a href="tel:8081110247" class="text-slate-600 hover:text-teal-600 font-medium transition-colors">8081110247</a>
+                    <button type="button" onclick="copyText('8081110247', 'Phone number')" class="no-print text-xs font-semibold text-slate-400 hover:text-[#0B132B] px-2 py-1 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer">Copy</button>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <a href="tel:9129065755" class="text-slate-600 hover:text-teal-600 font-medium transition-colors">9129065755</a>
+                    <button type="button" onclick="copyText('9129065755', 'Phone number')" class="no-print text-xs font-semibold text-slate-400 hover:text-[#0B132B] px-2 py-1 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer">Copy</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Email Card -->
+            <div class="reveal delay-100 bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 card-hover print-avoid-break flex flex-col justify-between">
+              <div>
+                <div class="w-11 h-11 rounded-xl bg-amber-50 text-[#D4AF37] flex items-center justify-center mb-4">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                  </svg>
+                </div>
+                <h3 class="font-heading text-base font-bold text-[#0B132B] mb-2">Email</h3>
+                <a href="mailto:krishna125588@gmail.com" class="text-sm sm:text-base text-slate-600 hover:text-teal-600 font-medium break-all transition-colors">
+                  krishna125588@gmail.com
+                </a>
+              </div>
+              <div class="no-print mt-4 pt-3 border-t border-slate-100">
+                <button
+                  type="button"
+                  onclick="copyText('krishna125588@gmail.com', 'Email address')"
+                  class="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#0B132B] hover:text-teal-600 transition-colors cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                  </svg>
+                  Copy Email Address
+                </button>
+              </div>
+            </div>
+
+            <!-- Address Card -->
+            <div class="reveal delay-200 bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 card-hover print-avoid-break flex flex-col justify-between">
+              <div>
+                <div class="w-11 h-11 rounded-xl bg-slate-100 text-[#0B132B] flex items-center justify-center mb-4">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  </svg>
+                </div>
+                <h3 class="font-heading text-base font-bold text-[#0B132B] mb-2">Address</h3>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Balrampur Hospital Campus, Type-1 Block R.N. 204, Near CMO Office, Golaganj, Lucknow - 226018
+                </p>
+              </div>
+              <div class="no-print mt-4 pt-3 border-t border-slate-100">
+                <button
+                  type="button"
+                  onclick="copyText('Balrampur Hospital Campus, Type-1 Block R.N. 204, Near CMO Office, Golaganj, Lucknow - 226018', 'Address')"
+                  class="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#0B132B] hover:text-teal-600 transition-colors cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                  </svg>
+                  Copy Address
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive "Send a Message" Contact Form -->
+          <div class="no-print reveal mt-8 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+              <div>
+                <h3 class="font-heading text-xl font-bold text-[#0B132B]">Send a Message</h3>
+                <p class="text-sm text-slate-500 mt-0.5">Have an opportunity or inquiry? Fill out the form below to reach Krishna directly.</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 bg-teal-50 border border-teal-100 px-3 py-1 rounded-full self-start sm:self-center">
+                <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+                Direct Email Delivery
+              </span>
+            </div>
+
+            <form id="contact-form" class="space-y-4" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contact-name" class="block text-xs font-heading font-bold uppercase tracking-wider text-slate-600 mb-1.5">Your Name</label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="e.g., Rahul Sharma"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm text-[#0B132B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/40 focus:border-teal-500 transition-all"
+                  />
+                </div>
+                <div>
+                  <label for="contact-email" class="block text-xs font-heading font-bold uppercase tracking-wider text-slate-600 mb-1.5">Your Email</label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="e.g., rahul@company.com"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm text-[#0B132B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/40 focus:border-teal-500 transition-all"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="contact-subject" class="block text-xs font-heading font-bold uppercase tracking-wider text-slate-600 mb-1.5">Subject</label>
+                <input
+                  id="contact-subject"
+                  name="subject"
+                  type="text"
+                  required
+                  placeholder="e.g., Office Executive / Accounting Opportunity"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm text-[#0B132B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/40 focus:border-teal-500 transition-all"
+                />
+              </div>
+
+              <div>
+                <label for="contact-message" class="block text-xs font-heading font-bold uppercase tracking-wider text-slate-600 mb-1.5">Message</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Write your message here..."
+                  class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm text-[#0B132B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/40 focus:border-teal-500 transition-all resize-y"
+                ></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                <p id="form-error" class="text-xs font-semibold text-rose-600 hidden" role="alert"></p>
+                <button
+                  type="submit"
+                  class="sm:ml-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#0B132B] to-[#1C2541] text-white font-heading font-bold text-sm hover:brightness-110 hover:-translate-y-0.5 transition-all shadow-md cursor-pointer"
+                >
+                  <svg class="w-4 h-4 text-[#D4AF37]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                  </svg>
+                  Send Message
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Accessible Download / Print Resume Confirmation Modal -->
+  <div
+    id="download-modal"
+    class="no-print fixed inset-0 z-[70] flex items-center justify-center p-4 bg-[#0B132B]/70 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="download-modal-title"
+    aria-hidden="true"
+  >
+    <div class="modal-panel relative w-full max-w-md bg-white rounded-3xl border border-slate-200 shadow-2xl p-6 sm:p-7">
+      <!-- Close X Button -->
+      <button
+        type="button"
+        onclick="closeDownloadModal()"
+        aria-label="Close download modal"
+        class="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-[#0B132B] hover:bg-slate-100 transition-colors cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="w-12 h-12 rounded-2xl bg-[#0B132B] text-[#D4AF37] flex items-center justify-center mb-4 shadow-sm">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+        </svg>
+      </div>
+
+      <h3 id="download-modal-title" class="font-heading text-xl font-bold text-[#0B132B]">
+        Download Krishna Prajapati's Resume?
+      </h3>
+      <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+        Confirm to download a clean, executive-formatted PDF copy of Krishna Prajapati's resume directly to your device.
+      </p>
+
+      <!-- File Preview Pill -->
+      <div class="mt-4 flex items-center gap-3 px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200">
+        <span class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 font-heading font-bold text-[11px]">PDF</span>
+        <div class="min-w-0">
+          <p class="text-sm font-semibold text-[#0B132B] truncate">Krishna_Prajapati_Resume.pdf</p>
+          <p class="text-xs text-slate-500">Executive 1-Page Format • Ready to Download</p>
+        </div>
+      </div>
+
+      <!-- Modal Action Buttons -->
+      <div class="mt-6 flex flex-col gap-2.5">
+        <button
+          id="confirm-download-btn"
+          type="button"
+          onclick="triggerResumeDownload()"
+          class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F59E0B] text-[#0B132B] font-heading font-bold text-sm hover:brightness-105 transition-all shadow-md cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+          <span id="confirm-download-label">Yes, Download Resume (PDF)</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onclick="printFromModal()"
+            class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0B132B] text-white font-heading font-semibold text-sm hover:bg-[#1C2541] transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+            </svg>
+            Print Resume
+          </button>
+
+          <button
+            type="button"
+            onclick="closeDownloadModal()"
+            class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-heading font-semibold text-sm hover:bg-slate-200 transition-colors cursor-pointer"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Print-Optimized Executive Resume Template for html2pdf.js -->
+  <div id="resume-pdf-source" style="position: fixed; left: -9999px; top: 0; width: 794px; background: #ffffff; color: #0B132B; font-family: 'Plus Jakarta Sans', Arial, sans-serif; padding: 36px 42px; line-height: 1.45; font-size: 12.5px;">
+    <div style="border-bottom: 2.5px solid #0B132B; padding-bottom: 12px; margin-bottom: 16px;">
+      <h1 style="margin: 0; font-family: 'Outfit', Arial, sans-serif; font-size: 26px; font-weight: 800; letter-spacing: 0.05em; color: #0B132B; text-transform: uppercase;">KRISHNA PRAJAPATI</h1>
+      <div style="margin: 3px 0 8px 0; font-size: 13.5px; font-weight: 600; color: #0F766E;">Office Executive &amp; Accounting Professional</div>
+      <div style="font-size: 11.5px; color: #334155;">
+        <strong>Phone:</strong> 8081110247, 9129065755 &nbsp;|&nbsp;
+        <strong>Email:</strong> krishna125588@gmail.com<br>
+        <strong>Address:</strong> Balrampur Hospital Campus, Type-1 Block R.N. 204, Near CMO Office, Golaganj, Lucknow - 226018
+      </div>
+    </div>
+
+    <div style="margin-bottom: 14px;">
+      <h2 style="margin: 0 0 6px 0; font-family: 'Outfit', Arial, sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #0B132B; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px;">Professional Summary</h2>
+      <p style="margin: 0; color: #334155;">
+        Detail-oriented and dependable Office Executive with hands-on experience in accounting operations, office administration, project documentation, and educational content editing. Proven ability to manage financial records, prepare operational reports, maintain structured databases, and support day-to-day administrative workflows with high accuracy and efficiency. Proficient in Tally Prime with GST and Microsoft Office Suite.
+      </p>
+    </div>
+
+    <div style="margin-bottom: 14px;">
+      <h2 style="margin: 0 0 8px 0; font-family: 'Outfit', Arial, sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #0B132B; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px;">Work Experience</h2>
+
+      <div style="margin-bottom: 10px;">
+        <div style="display: flex; justify-content: space-between; font-weight: 700; color: #0B132B;">
+          <span>Office Executive — Comopower Engineers Pvt. Ltd.</span>
+          <span style="color: #0F766E;">Apr 2024 – Present</span>
+        </div>
+        <ul style="margin: 4px 0 0 18px; padding: 0; color: #334155;">
+          <li style="margin-bottom: 3px;">Support administrative and operational coordination for the RDSS (Revamped Distribution Sector Scheme) project, ensuring timely execution of daily office workflows.</li>
+          <li style="margin-bottom: 3px;">Prepare, compile, and maintain structured project reports and operational records for management review.</li>
+          <li>Manage data entry, document organization, and digital filing systems to ensure accurate and accessible project documentation.</li>
+        </ul>
+      </div>
+
+      <div style="margin-bottom: 10px;">
+        <div style="display: flex; justify-content: space-between; font-weight: 700; color: #0B132B;">
+          <span>Content Editor — JVS Infoedge</span>
+          <span style="color: #0F766E;">Oct 2022 – Feb 2024</span>
+        </div>
+        <ul style="margin: 4px 0 0 18px; padding: 0; color: #334155;">
+          <li style="margin-bottom: 3px;">Created, formatted, and reviewed mock test question papers developed for Unacademy, adhering strictly to quality and subject standards.</li>
+          <li style="margin-bottom: 3px;">Proofread and verified test content for factual accuracy, clarity, and consistency prior to publication.</li>
+          <li>Collaborated with the content workflow to meet tight publishing deadlines while maintaining high editorial precision.</li>
+        </ul>
+      </div>
+
+      <div>
+        <div style="display: flex; justify-content: space-between; font-weight: 700; color: #0B132B;">
+          <span>Accounting Executive — Ravi Plywoods</span>
+          <span style="color: #0F766E;">Mar 2022 – Sept 2022</span>
+        </div>
+        <ul style="margin: 4px 0 0 18px; padding: 0; color: #334155;">
+          <li style="margin-bottom: 3px;">Managed daily accounting operations, including recording of sale and purchase vouchers, banking entries, and routine financial transactions.</li>
+          <li style="margin-bottom: 3px;">Maintained accurate financial ledgers, inventory records, and supporting documentation in compliance with business accounting practices.</li>
+          <li>Ensured data integrity across financial records and assisted in organizing routine accounting data for review.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-bottom: 14px;">
+      <h2 style="margin: 0 0 6px 0; font-family: 'Outfit', Arial, sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #0B132B; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px;">Core Skills &amp; Competencies</h2>
+      <p style="margin: 0 0 4px 0; color: #334155;"><strong>Accounting &amp; Finance:</strong> Tally Prime with GST, Recording of Sale &amp; Purchase, Banking Entries, Inventory Management, Daily Transactions</p>
+      <p style="margin: 0 0 4px 0; color: #334155;"><strong>Office &amp; Technical:</strong> Microsoft Office Suite (Word, Excel, PowerPoint), Hindi &amp; English Typing, Data Management &amp; Reporting</p>
+      <p style="margin: 0; color: #334155;"><strong>Professional Strengths:</strong> Problem-Solving, Time Management, Attention to Detail, Documentation &amp; Office Administration</p>
+    </div>
+
+    <div>
+      <h2 style="margin: 0 0 6px 0; font-family: 'Outfit', Arial, sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #0B132B; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px;">Education</h2>
+      <div style="display: flex; justify-content: space-between; margin-bottom: 4px; color: #334155;">
+        <span><strong>Bachelor of Commerce (B.Com)</strong> — Lucknow Christian Degree College</span>
+        <span style="font-weight: 600; color: #0B132B;">2018 – 2021</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; margin-bottom: 4px; color: #334155;">
+        <span><strong>Intermediate (12th)</strong> — SDA School, Lucknow</span>
+        <span style="font-weight: 600; color: #0B132B;">2017 – 2018</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; color: #334155;">
+        <span><strong>High School (10th)</strong> — SDA School, Lucknow</span>
+        <span style="font-weight: 600; color: #0B132B;">2016 – 2017</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-[#0B132B] text-slate-400 py-10 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="w-8 h-8 rounded-lg bg-[#1C2541] border border-[#D4AF37]/50 text-[#D4AF37] font-heading font-bold text-xs flex items-center justify-center">KP</span>
+        <p class="text-sm text-slate-300">&copy; 2026 Krishna Prajapati. All rights reserved.</p>
+      </div>
+      <p class="text-xs text-slate-500">Office Executive &amp; Accounting Professional • Lucknow, India</p>
+    </div>
+  </footer>
+
+  <!-- Floating Back to Top Button -->
+  <a
+    id="back-to-top"
+    href="#top"
+    aria-label="Back to top"
+    class="no-print fixed bottom-6 right-6 z-40 w-12 h-12 rounded-2xl bg-[#0B132B] text-[#D4AF37] border border-[#D4AF37]/40 shadow-xl flex items-center justify-center hover:bg-[#1C2541] hover:-translate-y-1 transition-all"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+    </svg>
+  </a>
+
+  <!-- Quick-Copy Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="no-print fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-[#0B132B] text-white border border-teal-400/40 shadow-2xl text-sm font-medium">
+    <svg class="w-4 h-4 text-teal-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+    </svg>
+    <span id="toast-message">Copied to clipboard!</span>
+  </div>
+
+  <!-- Lightweight Vanilla JS for Animations & Interactivity -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* 1. Mobile Navigation Drawer Toggle */
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener('click', () => {
+          const isOpen = !mobileDrawer.classList.contains('hidden');
+          mobileDrawer.classList.toggle('hidden');
+          iconOpen.classList.toggle('hidden', !isOpen);
+          iconClose.classList.toggle('hidden', isOpen);
+          mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileDrawer.classList.add('hidden');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      /* 2. Typing / Rotating Hero Subtitle */
+      const roles = [
+        'Office Executive',
+        'Accounting Professional',
+        'RDSS Project Coordinator',
+        'Tally Prime & GST Specialist'
+      ];
+      const typedEl = document.getElementById('typed-role');
+      let roleIdx = 0;
+      let charIdx = roles[0].length;
+      let isDeleting = true;
+
+      function typeLoop() {
+        if (!typedEl) return;
+        const currentRole = roles[roleIdx];
+
+        if (isDeleting) {
+          charIdx--;
+          typedEl.textContent = currentRole.substring(0, charIdx);
+          if (charIdx === 0) {
+            isDeleting = false;
+            roleIdx = (roleIdx + 1) % roles.length;
+            setTimeout(typeLoop, 350);
+            return;
+          }
+          setTimeout(typeLoop, 45);
+        } else {
+          charIdx++;
+          typedEl.textContent = currentRole.substring(0, charIdx);
+          if (charIdx === currentRole.length) {
+            isDeleting = true;
+            setTimeout(typeLoop, 2200);
+            return;
+          }
+          setTimeout(typeLoop, 75);
+        }
+      }
+      setTimeout(typeLoop, 2000);
+
+      /* 3. Scroll Progress Bar, Back-to-Top & Active Nav Link */
+      const progressBar = document.getElementById('scroll-progress');
+      const backToTop = document.getElementById('back-to-top');
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      function handleScroll() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+        if (progressBar) {
+          progressBar.style.width = progress + '%';
+        }
+        if (backToTop) {
+          backToTop.classList.toggle('visible', scrollTop > 350);
+        }
+
+        // Active navigation link highlight
+        let currentId = '';
+        sections.forEach((sec) => {
+          const top = sec.offsetTop - 120;
+          if (scrollTop >= top) {
+            currentId = sec.getAttribute('id');
+          }
+        });
+        navLinks.forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+        });
+      }
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      /* 4. IntersectionObserver for Scroll Reveal & Animated Skill Bars */
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+
+              // Animate any skill progress bars inside this element
+              entry.target.querySelectorAll('.skill-bar-fill').forEach((bar) => {
+                const targetWidth = bar.getAttribute('data-width');
+                if (targetWidth) {
+                  bar.style.width = targetWidth;
+                }
+              });
+
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      /* 5. Animated KPI Counters */
+      const counters = document.querySelectorAll('.counter');
+      counters.forEach((counter) => {
+        const target = parseInt(counter.getAttribute('data-target'), 10);
+        if (isNaN(target)) return;
+        let current = 0;
+        const step = Math.max(1, Math.ceil(target / 25));
+        const stepTime = Math.max(30, Math.floor(900 / (target / step)));
+        const timer = setInterval(() => {
+          current = Math.min(target, current + step);
+          counter.textContent = String(current);
+          if (current >= target) {
+            clearInterval(timer);
+          }
+        }, stepTime);
+      });
+
+      /* 6. Interactive Skill Category Filter Tabs */
+      const filterBtns = document.querySelectorAll('.skill-filter-btn');
+      const skillCards = document.querySelectorAll('.skill-card');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+
+          filterBtns.forEach((b) => {
+            const isSelected = b === btn;
+            b.classList.toggle('bg-[#0B132B]', isSelected);
+            b.classList.toggle('text-white', isSelected);
+            b.classList.toggle('bg-white', !isSelected);
+            b.classList.toggle('text-slate-600', !isSelected);
+            b.classList.toggle('border', !isSelected);
+            b.classList.toggle('border-slate-200', !isSelected);
+          });
+
+          skillCards.forEach((card) => {
+            const cat = card.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      /* 7. Quick-Copy to Clipboard with Toast Notification */
+      let toastTimer = null;
+      window.copyText = function (text, label) {
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = text;
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          showToast(label + ' copied: ' + text);
+        } catch (err) {
+          showToast('Unable to copy automatically.');
+        }
+      };
+
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-message');
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 3000);
+      }
+
+      /* 8. Direct Contact Navigation with Highlight Pulse */
+      const contactSection = document.getElementById('contact');
+      const contactContainer = document.getElementById('contact-container');
+
+      function navigateToContact(e) {
+        if (e) e.preventDefault();
+        if (!contactSection) return;
+        contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (contactContainer) {
+          contactContainer.classList.remove('contact-highlight');
+          void contactContainer.offsetWidth; // trigger reflow
+          setTimeout(() => {
+            contactContainer.classList.add('contact-highlight');
+          }, 350);
+        }
+      }
+
+      document.querySelectorAll('.contact-trigger').forEach((el) => {
+        el.addEventListener('click', navigateToContact);
+      });
+
+      /* 9. Interactive Contact Form Validation & Mailto Delivery */
+      const contactForm = document.getElementById('contact-form');
+      const formError = document.getElementById('form-error');
+
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('contact-name').value.trim();
+          const email = document.getElementById('contact-email').value.trim();
+          const subject = document.getElementById('contact-subject').value.trim();
+          const message = document.getElementById('contact-message').value.trim();
+
+          if (!name || !email || !subject || !message) {
+            if (formError) {
+              formError.textContent = 'Please fill in all fields before sending your message.';
+              formError.classList.remove('hidden');
+            }
+            return;
+          }
+
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(email)) {
+            if (formError) {
+              formError.textContent = 'Please enter a valid email address.';
+              formError.classList.remove('hidden');
+            }
+            return;
+          }
+
+          if (formError) formError.classList.add('hidden');
+
+          const body = `Hello Krishna,\n\n${message}\n\nBest regards,\n${name}\n${email}`;
+          const mailtoUrl = `mailto:krishna125588@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          window.location.href = mailtoUrl;
+
+          showToast('Opening your email client to send message...');
+          contactForm.reset();
+        });
+      }
+
+      /* 10. Download / Print Resume Confirmation Modal & PDF Generation */
+      const downloadModal = document.getElementById('download-modal');
+      const confirmBtn = document.getElementById('confirm-download-btn');
+      const confirmLabel = document.getElementById('confirm-download-label');
+
+      window.openDownloadModal = function () {
+        if (!downloadModal) return;
+        downloadModal.classList.add('open');
+        downloadModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      };
+
+      window.closeDownloadModal = function () {
+        if (!downloadModal) return;
+        downloadModal.classList.remove('open');
+        downloadModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      };
+
+      window.printFromModal = function () {
+        closeDownloadModal();
+        setTimeout(() => {
+          window.print();
+        }, 200);
+      };
+
+      // Close modal on backdrop click or Escape key
+      if (downloadModal) {
+        downloadModal.addEventListener('click', (e) => {
+          if (e.target === downloadModal) {
+            closeDownloadModal();
+          }
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && downloadModal && downloadModal.classList.contains('open')) {
+          closeDownloadModal();
+        }
+      });
+
+      function fallbackHtmlDownload(resumeSourceEl) {
+        const standaloneHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Krishna Prajapati - Resume</title>
+  <style>
+    body { margin: 0; padding: 32px; background: #f8fafc; font-family: Arial, sans-serif; }
+    .sheet { max-width: 794px; margin: 0 auto; background: #ffffff; padding: 36px 42px; border: 1px solid #e2e8f0; }
+  </style>
+</head>
+<body>
+  <div class="sheet">${resumeSourceEl.innerHTML}</div>
+</body>
+</html>`;
+        const blob = new Blob([standaloneHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'Krishna_Prajapati_Resume.html';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      window.triggerResumeDownload = async function () {
+        const resumeSource = document.getElementById('resume-pdf-source');
+        if (!resumeSource) return;
+
+        if (confirmBtn && confirmLabel) {
+          confirmBtn.disabled = true;
+          confirmLabel.textContent = 'Preparing your download...';
+        }
+
+        try {
+          if (typeof window.html2pdf === 'function') {
+            // Temporarily bring template into renderable clone for html2pdf
+            const clone = resumeSource.cloneNode(true);
+            clone.style.position = 'static';
+            clone.style.left = 'auto';
+            clone.style.width = '794px';
+
+            const opt = {
+              margin: [8, 8, 8, 8],
+              filename: 'Krishna_Prajapati_Resume.pdf',
+              image: { type: 'jpeg', quality: 0.98 },
+              html2canvas: { scale: 2, useCORS: true },
+              jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            await window.html2pdf().set(opt).from(clone).save();
+            closeDownloadModal();
+            showToast('Downloading Krishna_Prajapati_Resume.pdf...');
+          } else {
+            fallbackHtmlDownload(resumeSource);
+            closeDownloadModal();
+            showToast('Downloading Krishna_Prajapati_Resume.html...');
+          }
+        } catch (err) {
+          fallbackHtmlDownload(resumeSource);
+          closeDownloadModal();
+          showToast('Downloading Krishna_Prajapati_Resume.html...');
+        } finally {
+          if (confirmBtn && confirmLabel) {
+            confirmBtn.disabled = false;
+            confirmLabel.textContent = 'Yes, Download Resume (PDF)';
+          }
+        }
+      };
+    })();
+  </script>
+</body>
+</html>
